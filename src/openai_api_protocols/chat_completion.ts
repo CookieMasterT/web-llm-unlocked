@@ -638,7 +638,7 @@ export function postInitAndCheckFields(
       // 7.2.2 Modify system prompt to provide tools usage
       const hermes2SystemMessage = hermes2FunctionCallingSystemPrompt.replace(
         MessagePlaceholders.hermes_tools,
-        JSON.stringify(request.tools),
+        () => JSON.stringify(request.tools),
       );
       // Make sure user did not provide system message already
       for (let i = 0; i < request.messages.length; i++) {
@@ -826,6 +826,9 @@ export interface ChatCompletionUserMessageParam {
 }
 
 export interface ChatCompletionAssistantMessageParam {
+  /** Structured reasoning: Qwen3.8 preserves it; Qwen3.6 omits historical reasoning. */
+  reasoning_content?: string;
+
   /**
    * The role of the messages author, in this case `assistant`.
    */
